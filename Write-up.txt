@@ -107,7 +107,7 @@ For example:
     </LineChart>
 </ResponsiveContainer>
 
-Here:
+Here---
 
 width="100%" means the chart uses the available width of its container.
 
@@ -116,7 +116,7 @@ This is important because the dashboard may be viewed on:
 Desktop
 Laptop
 Tablet
-Different browser window sizes
+Different browser window sizes.
 
 Without responsive sizing, a chart could have a fixed width and become too large, too small, or overflow its container.
 

@@ -107,7 +107,7 @@ For example:
     </LineChart>
 </ResponsiveContainer>
 
-Here---
+Here....
 
 width="100%" means the chart uses the available width of its container.
 

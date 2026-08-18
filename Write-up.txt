@@ -1,0 +1,125 @@
+1.Write out your monthly revenue SQL query and explain what DATE_FORMAT and GROUP BY do.
+
+Monthly revenue SQL query:
+
+SELECT
+    DATE_FORMAT(sold_on, '%b %Y') AS month,
+    SUM(total_amount) AS revenue
+FROM sales
+GROUP BY YEAR(sold_on), MONTH(sold_on)
+ORDER BY YEAR(sold_on), MONTH(sold_on);
+
+Explanation:
+
+* Here the DATE_FORMAT(sold_on, '%b %Y') converts the date into a readable month-year format.
+* For example, 2026-08-23 becomes Aug 2026.
+* %b means abbreviated month name, such as Jan, Feb.
+* %Y means four-digit year.
+* SUM(total_amount) calculates the total revenue for each month.
+* GROUP BY YEAR(sold_on), MONTH(sold_on) tells the mysql to combine all the sales belonging to the same year and month 
+  into one group.
+* ORDER BY ensures the months appear chronologically rather than alphabetically.
+
+
+2.When the user changes the date filter,how do your charts re-fetch? Explain the useEffect dependency that 
+triggers the new API call.
+
+In the React application, the filter values are stored in state, for example:
+
+const [fromDate, setFromDate] = useState('');
+const [toDate, setToDate] = useState('');
+const [category, setCategory] = useState('');
+
+The chart components receive these values as props.
+
+Inside a component, we  have:
+
+useEffect(() => {
+    fetchData();
+}, [fromDate, toDate, category]);
+
+
+[fromDate, toDate, category] is the dependency array.
+
+When we changes fromDate, toDate, or category, React detects that a dependency has changed and runs the useEffect again.
+Then the  component makes a new API request, for example:
+
+/api/sales/monthly?from=2026-01-01&to=2026-08-14&category=Electronics
+
+The backend receives those filter values, applies them to the SQL query, and returns the updated data.
+
+
+So the overall thing is filtered values are stored in React state. They are passed to the chart components as props. Each component has a useEffect whose dependency 
+array contains fromDate, toDate, and category. Whenever any of these values changes, React runs the effect again, which triggers a new API request and updates the 
+chart.Thats why all charts and KPI cards can update simultaneously when the user changes a filter.
+
+
+3.Difference between Bar Chart and Line Chart — when do you use each?
+
+
+The main difference is what kind of data we want to understand.
+
+* Bar Chart
+
+A Bar Chart is best for comparing separate categories.
+
+For example, if dashboard uses a bar chart for:
+
+Electronics
+Clothing
+Food
+Books
+Sports
+
+We can immediately see which category generated the most revenue.
+
+So: Bar Chart → comparison between categories.
+
+* Line Chart
+
+A Line Chart is best for showing a trend over time.
+
+If monthly revenue data contains:
+
+Jan 2026 → revenue
+Feb 2026 → revenue
+Mar 2026 → revenue
+...
+
+Connecting those points with a line makes it easy to see whether revenue is increasing, decreasing, or 
+fluctuating.
+
+So: Line Chart → trends and changes over time.
+
+I will use a bar chart when I want to compare independent categories, such as revenue by category or region. I use 
+a line chart when I want to show a continuous trend over time, such as monthly revenue.
+
+
+4.What does ResponsiveContainer do in Recharts and why is it important?
+
+ResponsiveContainer is a Recharts component that makes the chart automatically adjust to the size of its parent container.
+
+For example:
+
+<ResponsiveContainer width="100%" height={300}>
+    <LineChart data={monthlyData}>
+        ...
+    </LineChart>
+</ResponsiveContainer>
+
+Here:
+
+width="100%" means the chart uses the available width of its container.
+
+This is important because the dashboard may be viewed on:
+
+Desktop
+Laptop
+Tablet
+Different browser window sizes
+
+Without responsive sizing, a chart could have a fixed width and become too large, too small, or overflow its container.
+
+So ResponsiveContainer makes my Recharts graphs responsive to the available space. I use it because the dashboard 
+should work on different screen sizes and browser widths without the charts overflowing or becoming unusable.
+

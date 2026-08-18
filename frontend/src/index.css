@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+:root {
+  --bg: #F0F1FB;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --text: #1F2937;
+  --text-strong: #111827;
+  --text-muted: #6B7280;
+  --text-faint: #9CA3AF;
+  --accent: #7C3AED;
+  --accent-blue: #3B82F6;
+  --navbar-bg: linear-gradient(120deg, #6D28D9 0%, #DB2777 50%, #F97316 100%);
+  --navbar-text: #FFFFFF;
+  --control-bg: #F3F4F6;
+  --control-bg-hover: #E5E7EB;
+  --table-row-border: #F3F4F6;
+  --skeleton-base: #E5E7EB;
+  --skeleton-shine: #F3F4F6;
+
+  /* Page background wash */
+  --bg-wash: radial-gradient(circle at 10% 0%, rgba(124, 58, 237, 0.10), transparent 40%),
+             radial-gradient(circle at 90% 10%, rgba(236, 72, 153, 0.10), transparent 40%),
+             radial-gradient(circle at 50% 100%, rgba(249, 115, 22, 0.08), transparent 45%);
+
+  /* KPI card gradients */
+  --grad-1: linear-gradient(135deg, #7C3AED, #C026D3);
+  --grad-2: linear-gradient(135deg, #2563EB, #06B6D4);
+  --grad-3: linear-gradient(135deg, #F59E0B, #EF4444);
+  --grad-4: linear-gradient(135deg, #10B981, #22D3EE);
+  --grad-5: linear-gradient(135deg, #EC4899, #F97316);
+
+  /* Chart colors */
+  --chart-line: #7C3AED;
+  --chart-line-fill-start: rgba(124, 58, 237, 0.35);
+  --chart-line-fill-end: rgba(124, 58, 237, 0);
+  --chart-bar-start: #6D28D9;
+  --chart-bar-end: #EC4899;
+  --chart-region-start: #06B6D4;
+  --chart-region-end: #2563EB;
+  --chart-pie-1: #7C3AED;
+  --chart-pie-2: #EC4899;
+  --chart-pie-3: #F59E0B;
+  --chart-pie-4: #10B981;
+  --chart-pie-5: #3B82F6;
+  --chart-pie-6: #EF4444;
+}
+
+[data-theme='dark'] {
+  --bg: #0F0B1E;
+  --surface: #1B1533;
+  --border: #382D5C;
+  --text: #E5E1F5;
+  --text-strong: #FBFAFF;
+  --text-muted: #A99FC9;
+  --text-faint: #7C7098;
+  --accent: #A78BFA;
+  --accent-blue: #60A5FA;
+  --navbar-bg: linear-gradient(120deg, #4C1D95 0%, #9D174D 50%, #C2410C 100%);
+  --navbar-text: #FBFAFF;
+  --control-bg: #2A2249;
+  --control-bg-hover: #382D5C;
+  --table-row-border: #2A2249;
+  --skeleton-base: #2A2249;
+  --skeleton-shine: #382D5C;
+
+  --bg-wash: radial-gradient(circle at 10% 0%, rgba(167, 139, 250, 0.14), transparent 40%),
+             radial-gradient(circle at 90% 10%, rgba(236, 72, 153, 0.12), transparent 40%),
+             radial-gradient(circle at 50% 100%, rgba(249, 115, 22, 0.10), transparent 45%);
+
+  --grad-1: linear-gradient(135deg, #8B5CF6, #D946EF);
+  --grad-2: linear-gradient(135deg, #3B82F6, #22D3EE);
+  --grad-3: linear-gradient(135deg, #FBBF24, #F87171);
+  --grad-4: linear-gradient(135deg, #34D399, #67E8F9);
+  --grad-5: linear-gradient(135deg, #F472B6, #FB923C);
+
+  --chart-line: #A78BFA;
+  --chart-line-fill-start: rgba(167, 139, 250, 0.45);
+  --chart-line-fill-end: rgba(167, 139, 250, 0);
+  --chart-bar-start: #8B5CF6;
+  --chart-bar-end: #F472B6;
+  --chart-region-start: #22D3EE;
+  --chart-region-end: #60A5FA;
+  --chart-pie-1: #A78BFA;
+  --chart-pie-2: #F472B6;
+  --chart-pie-3: #FBBF24;
+  --chart-pie-4: #34D399;
+  --chart-pie-5: #60A5FA;
+  --chart-pie-6: #F87171;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  background-color: var(--bg);
+  background-image: var(--bg-wash);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
